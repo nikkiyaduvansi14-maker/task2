@@ -1,0 +1,52 @@
+# STOCK PORTFOLIO TRACKER
+# Goal: Calculate total investment value using predefined stock prices.
+# Concepts Used: dictionary, input/output, arithmetic, file handling
+
+# Step 1: Hardcoded stock prices
+stock_prices = {
+    "AAPL": 180,    # Apple
+    "TSLA": 250,    # Tesla
+    "GOOG": 140,    # Google
+    "AMZN": 160,    # Amazon
+    "MSFT": 370     # Microsoft
+}
+
+portfolio = {}   # store user’s stock quantities
+total_value = 0  # initialize total investment
+
+print("📊 Welcome to Stock Portfolio Tracker")
+print("Available stocks:", ", ".join(stock_prices.keys()))
+
+# Step 2: Take user input for stocks
+while True:
+    stock = input("\nEnter stock symbol (or 'done' to finish): ").upper()
+    if stock == "DONE":
+        break
+    if stock not in stock_prices:
+        print("⚠ Invalid stock! Try again.")
+        continue
+
+    try:
+        qty = int(input(f"Enter quantity of {stock}: "))
+    except ValueError:
+        print("❌ Please enter a valid number.")
+        continue
+
+    portfolio[stock] = portfolio.get(stock, 0) + qty
+    total_value += stock_prices[stock] * qty
+
+# Step 3: Display total investment
+print("\n💰 Your Portfolio Summary:")
+for s, q in portfolio.items():
+    print(f"{s}: {q} shares × ${stock_prices[s]} = ${stock_prices[s]*q}")
+
+print(f"\nTotal Investment Value: ${total_value}")
+
+# Step 4 (optional): Save to a file
+with open("portfolio_summary.txt", "w") as f:
+    f.write("Stock Portfolio Summary\n")
+    for s, q in portfolio.items():
+        f.write(f"{s}: {q} shares × ${stock_prices[s]} = ${stock_prices[s]*q}\n")
+    f.write(f"\nTotal Investment Value: ${total_value}\n")
+
+print("\n✅ Portfolio saved in 'portfolio_summary.txt'")
